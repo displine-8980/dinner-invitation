@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今晚晚饭邀请函</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, #ffe1ec 0, transparent 32%),
+        radial-gradient(circle at bottom right, #ffe9b8 0, transparent 34%),
+        linear-gradient(135deg, #fff7fb, #fffaf0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #5b3542;
+      overflow: hidden;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp 7s linear infinite;
+      opacity: 0.5;
+    }
+
+    .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 26%; animation-delay: 1.8s; font-size: 18px; }
+    .heart:nth-child(3) { left: 48%; animation-delay: 0.9s; font-size: 26px; }
+    .heart:nth-child(4) { left: 68%; animation-delay: 2.6s; font-size: 19px; }
+    .heart:nth-child(5) { left: 84%; animation-delay: 1.2s; font-size: 24px; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-15vh) rotate(24deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(430px, 100%);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 186, 210, 0.55);
+      border-radius: 30px;
+      box-shadow: 0 24px 70px rgba(214, 112, 148, 0.25);
+      padding: 34px 28px 28px;
+      text-align: center;
+      animation: popIn 0.7s ease both;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.94) translateY(16px);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #fff0f6;
+      color: #d65f8c;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 31px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: #c84775;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #7c5562;
+      margin-bottom: 24px;
+    }
+
+    .task-box {
+      background: #fff8fb;
+      border: 1px dashed #f2a5c1;
+      border-radius: 22px;
+      padding: 18px;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+
+    .task-title {
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #b9476d;
+      text-align: center;
+    }
+
+    .task {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 0;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .task span:first-child {
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      border-radius: 50%;
+      background: #ffd6e4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .info {
+      background: #fff3dd;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 22px;
+      line-height: 1.8;
+      font-size: 15px;
+      color: #765039;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      font-family: inherit;
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff7cac, #ffaf72);
+      color: white;
+      box-shadow: 0 10px 24px rgba(255, 124, 172, 0.35);
+    }
+
+    .yes:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .no {
+      background: #f6eef2;
+      color: #9a6174;
+    }
+
+    .no:hover {
+      transform: translateX(8px) rotate(2deg);
+    }
+
+    .reply {
+      min-height: 28px;
+      margin-top: 18px;
+      font-weight: 700;
+      color: #c84775;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #a77b89;
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        padding: 28px 20px 24px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts">
+    <div class="heart">❤</div>
+    <div class="heart">💕</div>
+    <div class="heart">🍓</div>
+    <div class="heart">💗</div>
+    <div class="heart">✨</div>
+  </div>
+
+  <main class="card">
+    <div class="badge">来自女朋友的秘密任务</div>
+    <h1>今晚晚饭邀请函</h1>
+    <p class="subtitle">
+      喂喂喂，这位男朋友！<br />
+      你今晚的行程已经被我偷偷安排啦。
+    </p>
+
+    <section class="task-box">
+      <div class="task-title">今日专属任务清单</div>
+      <div class="task"><span>1</span><p>陪女朋友吃一顿香香的晚饭。</p></div>
+      <div class="task"><span>2</span><p>给女朋友叭叭今天的小事。</p></div>
+      <div class="task"><span>3</span><p>主动夸女朋友可爱，至少三次。</p></div>
+      <div class="task"><span>4</span><p>接受女朋友贴贴。</p></div>
+      <div class="task"><span>5</span><p>饭后陪女朋友溜溜十分钟。</p></div>
+    </section>
+
+    <div class="info">
+      时间：今晚<br />
+      地点：由女朋友指定<br />
+      奖励：获得一只超开心的女朋友
+    </div>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">接受任务</button>
+      <button class="no" onclick="sayNo()">试图拒绝</button>
+    </div>
+
+    <div class="reply" id="reply"></div>
+    <div class="footer">温馨提示：拒绝无效，撒娇加倍。</div>
+  </main>
+
+  <script>
+    const reply = document.getElementById("reply");
+    let noCount = 0;
+
+    function sayYes() {
+      reply.textContent = "任务接受成功！今晚见，不许迟到哦～";
+      confetti();
+    }
+
+    function sayNo() {
+      noCount++;
+      const messages = [
+        "嗯？你确定要拒绝可爱女朋友吗？",
+        "拒绝失败，请重新选择“接受任务”。",
+        "警告：女朋友撒娇值正在上升！",
+        "最终判定：你还是要来陪我吃饭。"
+      ];
+      reply.textContent = messages[Math.min(noCount - 1, messages.length - 1)];
+    }
+
+    function confetti() {
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement("div");
+        piece.textContent = ["💗", "🍓", "✨", "💕", "🍽️"][Math.floor(Math.random() * 5)];
+        piece.style.position = "fixed";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.top = "-30px";
+        piece.style.fontSize = 18 + Math.random() * 14 + "px";
+        piece.style.zIndex = 10;
+        piece.style.pointerEvents = "none";
+        piece.style.transition = "transform 1.8s ease, opacity 1.8s ease";
+        document.body.appendChild(piece);
+
+        requestAnimationFrame(() => {
+          piece.style.transform = `translateY(${window.innerHeight + 80}px) rotate(${Math.random() * 360}deg)`;
+          piece.style.opacity = "0";
+        });
+
+        setTimeout(() => piece.remove(), 1900);
+      }
+    }
+  </script>
+</body>
+</html>
